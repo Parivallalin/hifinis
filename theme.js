@@ -29,6 +29,17 @@
   var SUN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><circle cx="12" cy="12" r="4.6" fill="url(#tg2)"/><g stroke="url(#tg2)" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>';
 
   function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+  // Screenshots that exist in both looks: <img src="x-light.webp" data-dark="x.webp">. The light one
+  // is the default src (the site is light by default); dark mode swaps every such image, and back.
+  function paintShots() {
+    var imgs = document.querySelectorAll('img[data-dark]');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (!im.getAttribute('data-light')) im.setAttribute('data-light', im.getAttribute('src'));
+      var want = isDark() ? im.getAttribute('data-dark') : im.getAttribute('data-light');
+      if (im.getAttribute('src') !== want) im.setAttribute('src', want);
+    }
+  }
   function paint(btn) {
     btn.innerHTML = isDark() ? SUN : MOON;
     btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
@@ -38,6 +49,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    paintShots();
     var nav = document.querySelector('header.top nav');
     if (!nav) return;
     var btn = document.createElement('button');
@@ -47,6 +59,7 @@
       if (isDark()) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
       try { localStorage.setItem(KEY, isDark() ? 'dark' : 'light'); } catch (e) {}
       paint(btn);
+      paintShots();
     });
     paint(btn);
     nav.appendChild(btn);

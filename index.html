@@ -240,6 +240,36 @@
     .feature .shot { max-width: 250px; }
   }
 
+  /* More screens strip (owner 2026-11-27): light shots by default, dark ones in dark mode (theme.js paintShots) */
+  .moreshots { max-width: 1080px; padding: clamp(18px, 2.6vw, 34px) 0 8px; }
+  .moreshots h2 { font-size: clamp(1.6em, 3.2vw, 2.3em); letter-spacing: -0.03em; margin: 4px 0 6px; font-weight: 800; }
+  .moreshots .sub { color: var(--muted); margin: 0 0 18px; }
+  .moreshots .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+  .moreshots figure { margin: 0; }
+  .moreshots img { display: block; width: 100%; height: auto; border-radius: 28px; border: 6px solid #141729;
+                   box-shadow: 0 20px 50px var(--glow), 0 6px 18px rgba(0,0,0,.16); transition: transform .4s; }
+  .moreshots img:hover { transform: translateY(-6px); }
+  .moreshots figcaption { margin-top: 12px; font-size: .95em; color: var(--muted); }
+  .moreshots figcaption b { display: block; color: var(--fg); font-size: 1.05em; }
+  @media (max-width: 860px) {
+    .moreshots .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+    .moreshots figure { flex: 0 0 62%; max-width: 240px; scroll-snap-align: start; }
+  }
+
+  /* Windows teaser (owner 2026-11-22) */
+  .winteaser { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center;
+               text-decoration: none; color: inherit; padding: clamp(22px, 3vw, 36px); border-radius: 28px; background: var(--card);
+               border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; }
+  .winteaser:hover { transform: translateY(-4px); box-shadow: 0 22px 50px var(--glow); }
+  .winteaser p { color: var(--muted); font-size: 1.08em; margin: 0 0 18px; }
+  .winteaser img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px var(--glow); }
+  @media (max-width: 860px) { .winteaser { grid-template-columns: 1fr; } }
+
+  /* Learn more links to the topic pages (owner 2026-11-23, search) */
+  .learn { display: flex; flex-wrap: wrap; gap: 10px; }
+  .learn a { padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); text-decoration: none; font-weight: 650; box-shadow: var(--shadow); }
+  .learn a:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
   /* Why people switch */
   .why { list-style: none; padding: 0; margin: 26px auto 0; display: grid; gap: 10px; max-width: 1100px;
          grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
@@ -273,6 +303,7 @@
       <a class="opt" href="#install">Install</a>
       <a class="opt" href="#faq">FAQ</a>
       <a href="guide.html">Guide</a>
+      <a class="opt" href="windows.html">Windows</a>
       <a class="cta" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">Get it</a>
     </nav>
   </div>
@@ -305,7 +336,7 @@
       </ul>
     </div>
     <div class="phone">
-      <img src="screenshots/01-nowplaying.webp" alt="Hifinis Now Playing: 96 kHz WAV, USB Exclusive, bit-perfect to a USB DAC" width="540" height="1127">
+      <img src="screenshots/01-nowplaying.webp" data-dark="screenshots/01-nowplaying-dark.webp" alt="Hifinis Now Playing: 96 kHz WAV, USB Exclusive, bit-perfect to a USB DAC" width="540" height="1127">
       <div class="badge"><span>&#10003;</span> Bit-perfect to your DAC</div>
     </div>
   </div>
@@ -344,7 +375,7 @@
         <li>Separate DAC volume, hardware volume and a safe start level for IEMs</li>
       </ul>
     </div>
-    <div class="shot"><img src="screenshots/01-nowplaying.webp" alt="Hifinis Now Playing: 96 kHz WAV played bit-perfect over USB Exclusive to a USB DAC" loading="lazy" width="540" height="1127"></div>
+    <div class="shot"><img src="screenshots/01-nowplaying.webp" data-dark="screenshots/01-nowplaying-dark.webp" alt="Hifinis Now Playing: 96 kHz WAV played bit-perfect over USB Exclusive to a USB DAC" loading="lazy" width="540" height="1127"></div>
   </div>
   <div class="feature flip reveal">
     <div class="copy">
@@ -357,7 +388,7 @@
         <li>Live DAC report: real sample rates, bit depth and DSD support</li>
       </ul>
     </div>
-    <div class="shot"><img src="screenshots/02-signal-path.webp" alt="Hifinis signal path: file, engine, processing and DAC all marked clean" loading="lazy" width="540" height="1127"></div>
+    <div class="shot"><img src="screenshots/02-signal-path.webp" data-dark="screenshots/02-signal-path-dark.webp" alt="Hifinis signal path: file, engine, processing and DAC all marked clean" loading="lazy" width="540" height="1127"></div>
   </div>
   <div class="feature reveal">
     <div class="copy">
@@ -370,7 +401,7 @@
         <li>120 presets, including the Harman target and 20 Hifinis originals</li>
       </ul>
     </div>
-    <div class="shot"><img src="screenshots/03-eq.webp" alt="Hifinis 10-band equalizer with the Harman Target preset and a live spectrum" loading="lazy" width="540" height="1127"></div>
+    <div class="shot"><img src="screenshots/03-eq.webp" data-dark="screenshots/03-eq-dark.webp" alt="Hifinis 10-band equalizer with the Harman Target preset and a live spectrum" loading="lazy" width="540" height="1127"></div>
   </div>
   <div class="feature flip reveal">
     <div class="copy">
@@ -383,7 +414,7 @@
         <li>Pauses when you unplug and never jumps to the speaker</li>
       </ul>
     </div>
-    <div class="shot"><img src="screenshots/06-outputs.webp" alt="Hifinis Outputs: USB DAC, phone speaker, Cast and sharing with other apps" loading="lazy" width="540" height="1127"></div>
+    <div class="shot"><img src="screenshots/06-outputs.webp" data-dark="screenshots/06-outputs-dark.webp" alt="Hifinis Outputs: USB DAC, phone speaker, Cast and sharing with other apps" loading="lazy" width="540" height="1127"></div>
   </div>
   <div class="feature reveal">
     <div class="copy">
@@ -396,7 +427,7 @@
         <li>Lyrics on the lock screen, the widget and the mini player</li>
       </ul>
     </div>
-    <div class="shot"><img src="screenshots/05-lyrics.webp" alt="Hifinis synced lyrics in big type with Translate and Sync" loading="lazy" width="540" height="1127"></div>
+    <div class="shot"><img src="screenshots/05-lyrics.webp" data-dark="screenshots/05-lyrics-dark.webp" alt="Hifinis synced lyrics in big type with Translate and Sync" loading="lazy" width="540" height="1127"></div>
   </div>
   <div class="feature flip reveal">
     <div class="copy">
@@ -409,7 +440,7 @@
         <li>Playlists, smart playlists and favourites, with m3u, pls, xspf and wpl import</li>
       </ul>
     </div>
-    <div class="shot"><img src="screenshots/04-home.webp" alt="Hifinis Home in the Frosted glass design: songs, albums, artists and playlists" loading="lazy" width="540" height="1127"></div>
+    <div class="shot"><img src="screenshots/04-home.webp" data-dark="screenshots/04-home-dark.webp" alt="Hifinis Home in the Frosted glass design: songs, albums, artists and playlists" loading="lazy" width="540" height="1127"></div>
   </div>
   <div class="feature reveal">
     <div class="copy">
@@ -422,7 +453,7 @@
         <li>Composer with 95 playable instruments, piano roll and score</li>
       </ul>
     </div>
-    <div class="shot"><img src="screenshots/07-studio.webp" alt="Hifinis Audio Studio: waveform, A/B compare, loudness and true-peak meters" loading="lazy" width="540" height="1127"></div>
+    <div class="shot"><img src="screenshots/07-studio.webp" data-dark="screenshots/07-studio-dark.webp" alt="Hifinis Audio Studio: waveform, A/B compare, loudness and true-peak meters" loading="lazy" width="540" height="1127"></div>
   </div>
   <div class="feature flip reveal">
     <div class="copy">
@@ -436,6 +467,17 @@
       </ul>
     </div>
     <div class="shot"><img src="screenshots/08-designs.webp" alt="Hifinis Home in the dark Cinema design" loading="lazy" width="540" height="1127"></div>
+  </div>
+</section>
+<section class="moreshots wrap reveal" aria-label="More screens">
+  <span class="label">More screens</span>
+  <h2>A closer look.</h2>
+  <p class="sub">A few more screens, straight from the app.</p>
+  <div class="row">
+    <figure><img src="screenshots/more-studio.webp" data-dark="screenshots/more-studio-dark.webp" alt="Hifinis Audio Studio: new project, Composer, Tag Editor, Audio Converter, Record and Edit a song" loading="lazy" width="540" height="1127"><figcaption><b>Audio Studio</b>Start a project, compose, edit tags, convert, record or remaster a song.</figcaption></figure>
+    <figure><img src="screenshots/more-spectrogram.webp" data-dark="screenshots/more-spectrogram-dark.webp" alt="Hifinis Audio Studio spectrogram of a 96 kHz WAV with loudness, true peak, range and crest" loading="lazy" width="540" height="1127"><figcaption><b>Spectrogram</b>See the real frequency range of any song, right in the studio.</figcaption></figure>
+    <figure><img src="screenshots/more-composer.webp" data-dark="screenshots/more-composer-dark.webp" alt="Hifinis Composer: harmonium, violins, bansuri, veena, bass and tabla tracks with a keyboard" loading="lazy" width="540" height="1127"><figcaption><b>Composer</b>Six instruments for a South Indian film song, ready to play and change.</figcaption></figure>
+    <figure><img src="screenshots/more-albums.webp" data-dark="screenshots/more-albums-dark.webp" alt="Hifinis Albums grid sorted A to Z" loading="lazy" width="540" height="1127"><figcaption><b>Albums</b>Big album art, sorted A–Z, by artist or by year.</figcaption></figure>
   </div>
 </section>
 <main class="wrap">
@@ -628,6 +670,18 @@
   </div>
 </section>
 
+<section id="windows" class="reveal">
+  <a class="winteaser" href="windows.html">
+    <div class="wt-copy">
+      <span class="label">Coming soon</span>
+      <h2>Hifinis for Windows</h2>
+      <p>The same bit-perfect engine on your PC: exclusive output to your DAC, the full EQ, 29 designs, Composer and Audio Studio.</p>
+      <span class="btn main">See it &amp; join the waiting list &rarr;</span>
+    </div>
+    <img src="screenshots/windows/01-now-light.webp" data-dark="screenshots/windows/01-now.webp" alt="Hifinis for Windows Now Playing" loading="lazy" width="1440" height="900">
+  </a>
+</section>
+
 <section id="install" class="reveal">
   <span class="label">Get started</span>
   <h2>Install in a minute</h2>
@@ -638,6 +692,12 @@
     <li><b>Unlock once</b><br>One purchase keeps Hifinis forever on your Google account: no subscription, no ads.</li>
     <li><b>Stay updated</b><br>Updates arrive through Google Play. News: <a href="https://t.me/curviostudio">@curviostudio</a>.</li>
   </ol>
+</section>
+
+<section id="learn" class="reveal">
+  <span class="label">Learn more</span>
+  <h2>Hifinis, in depth</h2>
+  <div class="learn"><a href="usb-dac-music-player-android.html">USB DAC music player &rarr;</a><a href="bit-perfect-music-player-android.html">Bit-perfect playback &rarr;</a><a href="flac-hi-res-music-player-android.html">FLAC &amp; hi-res player &rarr;</a><a href="parametric-eq-android.html">Parametric EQ &rarr;</a></div>
 </section>
 
 <section id="faq" class="reveal">
@@ -664,6 +724,11 @@
   <div class="wrap">
     <span>© 2026 Curvio Studio</span>
     <a href="guide.html">User guide</a>
+    <a href="windows.html">Hifinis for Windows</a>
+    <a href="usb-dac-music-player-android.html">USB DAC music player</a>
+    <a href="bit-perfect-music-player-android.html">Bit-perfect playback</a>
+    <a href="flac-hi-res-music-player-android.html">FLAC &amp; hi-res player</a>
+    <a href="parametric-eq-android.html">Parametric EQ</a>
     <a href="privacy.html">Privacy policy</a>
     <a href="terms.html">Terms</a>
     <a href="refund.html">Refunds</a>

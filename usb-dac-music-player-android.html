@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB DAC Music Player for Android — Bit-Perfect Exclusive USB | Hifinis</title>
+<meta name="description" content="Play music on your USB DAC from Android, bit-perfect: Hifinis drives the DAC itself past Android&#x27;s mixer, at each song&#x27;s own rate up to 384 kHz / 32-bit, with native DSD.">
+<link rel="canonical" href="https://hifinis.com/usb-dac-music-player-android.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#f7f7fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hifinis">
+<meta property="og:title" content="USB DAC Music Player for Android — Bit-Perfect Exclusive USB | Hifinis">
+<meta property="og:description" content="Play music on your USB DAC from Android, bit-perfect: Hifinis drives the DAC itself past Android&#x27;s mixer, at each song&#x27;s own rate up to 384 kHz / 32-bit, with native DSD.">
+<meta property="og:url" content="https://hifinis.com/usb-dac-music-player-android.html">
+<meta property="og:image" content="https://hifinis.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Hifinis work with my USB DAC or dongle?", "acceptedAnswer": {"@type": "Answer", "text": "Hifinis works with standard USB Audio Class DACs and USB-C dongles, the kind that work on Android without a driver. Exclusive USB mode plays at the file's own rate where the DAC supports it, up to 384 kHz / 32-bit."}}, {"@type": "Question", "name": "What is Exclusive USB mode?", "acceptedAnswer": {"@type": "Answer", "text": "Hifinis talks to your DAC over USB itself instead of handing the music to Android's mixer. Android's mixer usually converts everything to 48 kHz; Exclusive USB skips it, so the DAC receives the original samples."}}, {"@type": "Question", "name": "Can Hifinis play DSD on my DAC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as native DSD or as DoP on DACs that support it."}}, {"@type": "Question", "name": "Can other apps use the DAC while Hifinis has it?", "acceptedAnswer": {"@type": "Answer", "text": "While Hifinis plays in Exclusive USB mode the DAC is reserved for it. Pause, or tap Release DAC in the notification, and other apps can use it again."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hifinis", "item": "https://hifinis.com/"}, {"@type": "ListItem", "position": 2, "name": "USB DAC player", "item": "https://hifinis.com/usb-dac-music-player-android.html"}]}</script>
+<style>
+  :root { --bg:#f7f7fb; --bg2:#fff; --card:#fff; --line:#e6e7f0; --fg:#141625; --muted:#5b6079; --accent:#4258e6; --accent2:#8b3dff; --cyan:#0aa5c9;
+          --glow:rgba(66,88,230,.18); --shadow:0 10px 30px rgba(20,22,60,.08); }
+  :root[data-theme="dark"] { --bg:#0b0d14; --bg2:#121624; --card:#161b2b; --line:#262c40; --fg:#eef0f8; --muted:#a3a9c2; --accent:#6f8bff; --accent2:#b36bff; --cyan:#3fd2f5;
+          --glow:rgba(111,139,255,.22); --shadow:0 10px 30px rgba(0,0,0,.35); }
+  * { box-sizing:border-box; } html { scroll-behavior:smooth; overflow-x:clip; }
+  body { margin:0; background:var(--bg); color:var(--fg); line-height:1.65; font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 clamp(16px,3vw,40px); }
+  .grad { background:linear-gradient(90deg,var(--cyan),var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header.top { position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; align-items:center; gap:10px; height:62px; max-width:1400px; }
+  header.top .home { display:flex; align-items:center; gap:10px; color:var(--fg); text-decoration:none; }
+  header.top img { width:32px; height:32px; border-radius:9px; }
+  header.top nav { margin-left:auto; display:flex; gap:18px; align-items:center; font-size:.95em; }
+  header.top nav a { color:var(--muted); text-decoration:none; font-weight:500; }
+  header.top nav a.cta { color:#fff; background:linear-gradient(90deg,var(--accent),var(--accent2)); padding:7px 14px; border-radius:999px; font-weight:650; }
+  @media (max-width:680px) { header.top nav a.opt { display:none; } }
+  .crumbs { font-size:.85em; color:var(--muted); margin:22px 0 0; } .crumbs a { color:var(--muted); }
+  .hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(200px,260px); gap:clamp(24px,4vw,56px); align-items:center; padding:24px 0 10px; }
+  .hero h1 { font-size:clamp(2em,5vw,3.1em); line-height:1.08; letter-spacing:-.03em; margin:8px 0 14px; font-weight:800; }
+  .hero p { color:var(--muted); font-size:1.15em; margin:0 0 22px; }
+  .hero img { width:100%; height:auto; border-radius:32px; border:7px solid #141729; box-shadow:0 30px 70px var(--glow); }
+  @media (max-width:820px) { .hero { grid-template-columns:1fr; } .hero img { max-width:240px; justify-self:center; } }
+  .btn { display:inline-flex; gap:9px; font-weight:750; text-decoration:none; padding:13px 24px; border-radius:999px; color:#fff;
+         background:linear-gradient(90deg,var(--accent),var(--accent2)); box-shadow:0 10px 28px var(--glow); }
+  .small { color:var(--muted); font-size:.9em; margin-top:10px; }
+  section { padding:34px 0 6px; }
+  section h2 { font-size:clamp(1.4em,3vw,1.9em); letter-spacing:-.02em; margin:0 0 10px; font-weight:800; }
+  section p { color:var(--muted); font-size:1.05em; margin:0 0 16px; }
+  ul.points { list-style:none; padding:0; margin:0; display:grid; gap:9px; }
+  ul.points li { position:relative; padding:11px 16px 11px 46px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); font-weight:550; }
+  ul.points li::before { content:"\2713"; position:absolute; left:14px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%;
+                         display:grid; place-items:center; font-size:.78em; color:#fff; background:linear-gradient(135deg,var(--cyan),var(--accent2)); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 19px; margin:10px 0; }
+  details summary { cursor:pointer; font-weight:650; } details p { margin:10px 0 0; }
+  .related { display:flex; flex-wrap:wrap; gap:10px; } .related a { padding:9px 15px; border-radius:999px; border:1px solid var(--line); background:var(--card); text-decoration:none; color:var(--fg); font-weight:600; }
+  .final { margin:50px 0 0; border-radius:26px; padding:36px 24px; text-align:center; color:#fff; background:linear-gradient(120deg,#0aa5c9,#4258e6 45%,#8b3dff); }
+  .final h2 { margin:0 0 8px; } .final p { color:#fff; opacity:.92; } .final .btn { background:#fff; color:#2b2f8f; box-shadow:none; }
+  footer { border-top:1px solid var(--line); margin-top:50px; padding:26px 0 40px; color:var(--muted); font-size:.92em; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 26px; } footer a { color:var(--muted); }
+
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; } .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="home" href="./"><img src="icon-192.png" alt="Hifinis logo"><b>Hifinis</b></a>
+  <nav><a class="opt" href="./#features">Features</a><a class="opt" href="guide.html">Guide</a><a href="windows.html" class="opt">Windows</a>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">Get it</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumbs"><a href="./">Hifinis</a> › USB DAC player</p>
+  <div class="hero">
+    <div>
+      <h1>The USB DAC music player for <span class="grad">Android</span></h1>
+      <p>Plug in your USB DAC or dongle and Hifinis drives it directly, past Android&#x27;s audio mixer, so every song reaches your DAC exactly as it was recorded.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">&#9654;&nbsp; Get Hifinis on Google Play</a>
+      <p class="small">Android 8+ · 14-day trial, then one purchase unlocks it forever · No ads, no account</p>
+    </div>
+    <img src="screenshots/06-outputs.webp" data-dark="screenshots/06-outputs-dark.webp" alt="Hifinis output settings for a USB DAC: Exclusive USB driver and supported sample rates" width="540" height="1127">
+  </div>
+<section class="reveal"><h2>Why Android needs a USB DAC player</h2><p>Android mixes all sound through one mixer that usually runs at 48 kHz. A 44.1 kHz CD rip or a 96 kHz file is converted on the way, and your DAC never sees the original samples. Hifinis&#x27; Exclusive USB driver talks to the DAC over USB itself, so the mixer is not in the path at all.</p><ul class="points"><li>Each song at its own sample rate, up to 384 kHz / 32-bit where your DAC supports it</li><li>Native DSD or DoP for DSD files on DACs that support it</li><li>Works with standard USB Audio Class DACs and USB-C dongles</li></ul></section>
+<section class="reveal"><h2>Volume that respects your DAC</h2><p>Hifinis can use the DAC&#x27;s own hardware volume, so the samples stay untouched, with a safe start level and fade-in for sensitive in-ears.</p><ul class="points"><li>DAC hardware volume, or software volume when you prefer it</li><li>Volume curves for IEMs and powerful amps, with fine 0.5 % steps</li><li>Saved per DAC: plug a different DAC in and its own settings come back</li></ul></section>
+<section class="reveal"><h2>See exactly what reaches your DAC</h2><p>The signal path shows every stage from the file to your DAC, live, and marks each one as untouched or changing the sound. No guessing from a badge.</p><ul class="points"><li>File, engine, processing, rate, output and DAC in one view</li><li>A built-in engine self-test that checks the output sample for sample</li><li>Release the DAC from the notification when another app needs it</li></ul></section>
+  <section class="reveal" id="faq"><h2>Questions</h2>
+<details><summary>Does Hifinis work with my USB DAC or dongle?</summary><p>Hifinis works with standard USB Audio Class DACs and USB-C dongles, the kind that work on Android without a driver. Exclusive USB mode plays at the file&#x27;s own rate where the DAC supports it, up to 384 kHz / 32-bit.</p></details>
+<details><summary>What is Exclusive USB mode?</summary><p>Hifinis talks to your DAC over USB itself instead of handing the music to Android&#x27;s mixer. Android&#x27;s mixer usually converts everything to 48 kHz; Exclusive USB skips it, so the DAC receives the original samples.</p></details>
+<details><summary>Can Hifinis play DSD on my DAC?</summary><p>Yes, as native DSD or as DoP on DACs that support it.</p></details>
+<details><summary>Can other apps use the DAC while Hifinis has it?</summary><p>While Hifinis plays in Exclusive USB mode the DAC is reserved for it. Pause, or tap Release DAC in the notification, and other apps can use it again.</p></details>
+  </section>
+  <section class="reveal"><h2>More about Hifinis</h2><div class="related"><a href="bit-perfect-music-player-android.html">Bit-perfect playback</a><a href="flac-hi-res-music-player-android.html">FLAC &amp; hi-res player</a><a href="parametric-eq-android.html">Parametric EQ</a><a href="./">Everything Hifinis does</a></div></section>
+  <div class="final reveal"><h2>Hear your music the way it was recorded.</h2><p>Hifinis for Android, on Google Play.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">&#9654;&nbsp; Get Hifinis</a></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Curvio Studio</span><a href="./">Hifinis</a><a href="guide.html">User guide</a><a href="windows.html">Hifinis for Windows</a>
+  <a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a>
+</div></footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
