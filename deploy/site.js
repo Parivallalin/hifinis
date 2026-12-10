@@ -89,6 +89,14 @@ export default {
       try { return await waitlist(request, env, url); }
       catch (e) { return json({ error: "server" }, 500); }
     }
+    // APK downloads (owner 2026-12-10): the files live on the newest GitHub release of the site's
+    // repo (Cloudflare's 25 MB file limit is too small; GitHub costs nothing and needs no card).
+    // Fixed names on every release, so these links never change. Only the no-Play APK's name
+    // carries "arm64": the no-Play build's self-updater takes the first APK with its ABI in the name.
+    const APKS = { "/download/hifinis-play.apk": "Hifinis-GooglePlay.apk", "/download/hifinis-noplay.apk": "Hifinis-noplay-arm64.apk" };
+    if (APKS[url.pathname]) {
+      return Response.redirect("https://github.com/Parivallalin/hifinis/releases/latest/download/" + APKS[url.pathname], 302);
+    }
     if (url.pathname === "/app.json") {
       try { return await appJson(request, env, url); }
       catch (e) { return env.ASSETS.fetch(new Request(url.toString(), request)); }
