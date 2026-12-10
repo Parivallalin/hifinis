@@ -50,6 +50,31 @@ async function waitlist(request, env, url) {
   return json({ ok: true, already, count: await count(env) });
 }
 
+// app.json, read by the Hifinis app every 6 h: {"launch":"yyyy-MM-dd","sales":"soon"|"open",...}.
+// Buying by country (owner 2026-12-10): until Google finishes our merchant verification, Play takes
+// payments in some countries (Europe, India) and shows every payment method as "unavailable" in
+// others (Malaysia). The file keeps "sales":"soon" for everyone and lists the countries that can
+// pay in "salesOpenIn"; a phone in one of them gets "sales":"open". The country is the one
+// Cloudflare sees for the request (the phone's network). The list itself is never sent to phones.
+export function appJsonFor(text, country) {
+  let cfg;
+  try { cfg = JSON.parse(text); } catch { return null; }
+  if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) return null;
+  const open = Array.isArray(cfg.salesOpenIn) ? cfg.salesOpenIn.map(c => String(c).toUpperCase()) : [];
+  delete cfg.salesOpenIn;
+  if (cfg.sales === "soon" && country && open.includes(String(country).toUpperCase())) cfg.sales = "open";
+  return JSON.stringify(cfg);
+}
+
+async function appJson(request, env, url) {
+  const asset = await env.ASSETS.fetch(new Request(url.toString(), request));
+  if (!asset.ok) return asset;
+  const body = appJsonFor(await asset.text(), request.cf && request.cf.country);
+  if (body === null) return env.ASSETS.fetch(new Request(url.toString(), request));
+  // Different answer per country: never cached anywhere.
+  return new Response(body, { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -63,6 +88,10 @@ export default {
     if (url.pathname === "/api/waitlist" || url.pathname === "/api/waitlist/leave") {
       try { return await waitlist(request, env, url); }
       catch (e) { return json({ error: "server" }, 500); }
+    }
+    if (url.pathname === "/app.json") {
+      try { return await appJson(request, env, url); }
+      catch (e) { return env.ASSETS.fetch(new Request(url.toString(), request)); }
     }
     if (url.pathname === "/" || url.pathname === "") url.pathname = "/index.html";
     return env.ASSETS.fetch(new Request(url.toString(), request));
