@@ -178,6 +178,9 @@
   .label { display: inline-block; font-size: .78em; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
   section h2 { font-size: clamp(1.6em, 3.6vw, 2.2em); letter-spacing: -0.025em; margin: 0 0 8px; font-weight: 800; }
   section p.sub { color: var(--muted); margin: 0 0 26px; font-size: 1.05em; }
+  .apk .caution { border: 1px solid #e0a43a; background: rgba(224,164,58,.10); border-radius: 14px;
+    padding: 14px 18px; margin: 4px 0 18px; text-align: left; line-height: 1.5; }
+  .apk .caution b { color: #e0a43a; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
   @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; box-shadow: var(--shadow);
@@ -697,7 +700,12 @@
   <div class="apk" id="apk">
     <p class="sub">Prefer an APK? Hifinis 3.1.1 for 64-bit phones, Android 8.0 or newer:</p>
     <p><a class="btn" href="/download/hifinis-play.apk">&#8595;&nbsp; APK, Google Play version</a>&nbsp; <a class="btn" href="/download/hifinis-noplay.apk">&#8595;&nbsp; APK, for phones without Google Play</a></p>
-    <p class="sub">The Google Play version installs over Hifinis from Google Play and keeps your library, playlists and settings. The other one is for phones without Google Play and checks for updates itself.</p>
+    <p class="sub">The Google Play version installs over Hifinis from Google Play and keeps your library, playlists and settings. The other one is for phones without Google Play and checks for updates itself &mdash; please read this before you download it:</p>
+    <div class="caution">
+      <p><b>&#9888;&nbsp; The second APK is only for phones without Google Play</b> (Huawei, Honor and other phones with no Google services).</p>
+      <p>It asks for the Bluetooth &ldquo;Nearby devices&rdquo; permission, so it can show which codec your Bluetooth headphones use. Because an app from outside the store asks for that permission, Google Play Protect may warn about it or block it on a phone that has Google Play &mdash; and Hifinis itself will not run there, it sends you to Google Play instead.</p>
+      <p>Download it only if your phone has no Google Play, and only from this page. On a phone with Google Play, use Google Play or the first APK.</p>
+    </div>
   </div>
 </section>
 
