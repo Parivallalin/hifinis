@@ -295,6 +295,24 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .blob { animation: none; } .phone, .card, .btn, .shots img { transition: none; }
   }
+
+  /* Hifinis exclusive + the complete list (generated from the app's own list, site_features.py) */
+  .excl { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card.x { padding: 18px 20px; position: relative; overflow: hidden; }
+  .card.x::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, var(--cyan), var(--accent), var(--accent2)); }
+  .card.x h3 { margin: 0 0 6px; font-size: 1.05em; display: flex; gap: 8px; align-items: baseline; }
+  .card.x .mk { color: var(--accent2); }
+  .card.x p { margin: 0; color: var(--muted); font-size: .95em; }
+  .fulllist { margin-top: 26px; }
+  .fulllist .fl-h { margin: 0 0 10px; font-size: 1.2em; }
+  .fulllist .fl-h .small { display: block; font-weight: 500; }
+  .fulllist details { margin: 8px 0; }
+  .fulllist summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .fulllist summary .small { margin-left: auto; }
+  .fulllist ul { margin: 10px 0 2px; padding-left: 1.2em; columns: 2 320px; column-gap: 28px; }
+  .fulllist li { break-inside: avoid; margin: 0 0 6px; }
+  .hero .apkline { margin: 12px 0 0; }
+  @media (max-width: 900px) { .hero .apkline { text-align: center; } }
 </style>
 </head>
 <body>
@@ -304,10 +322,11 @@
     <img src="icon-192.png" alt="Hifinis logo">
     <b>Hifinis</b>
     <nav>
-      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#exclusive">Features</a>
       <a class="opt" href="#install">Install</a>
       <a class="opt" href="#faq">FAQ</a>
       <a href="guide.html">Guide</a>
+      <a href="#apk">APK</a>
       <a class="opt" href="windows.html">Windows</a>
       <a class="cta" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">Get it</a>
     </nav>
@@ -329,7 +348,8 @@
       <p class="lead">A hi-res, bit-perfect music player for Android. Plays your files exactly as they were
       recorded, straight to your USB DAC, with the deepest EQ on Android. No ads, no account.</p>
       <a class="btn main" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">&#9654;&nbsp; Get it on Google Play</a>
-      <a class="btn alt" href="https://t.me/curviostudio">Telegram updates</a>
+      <a class="btn alt" href="/download/hifinis-play.apk">&#8595;&nbsp; Download APK</a>
+      <p class="small apkline">The APK installs over Hifinis from Google Play and keeps your library. <a href="#apk">Phone without Google Play?</a> &middot; <a href="https://t.me/curviostudio">Telegram updates</a></p>
       <p class="small">Android 8+ · 14-day trial, then one purchase unlocks it forever</p>
       <ul class="stats">
         <li><b>384 kHz</b> / 32-bit</li>
@@ -486,6 +506,35 @@
   </div>
 </section>
 <main class="wrap">
+
+<!-- HF:EXCLUSIVE:BEGIN -->
+<section id="exclusive" class="reveal">
+  <span class="label">Hifinis exclusive</span>
+  <h2>Ideas Hifinis brought to Android players</h2>
+  <p class="sub">The things we built first: what makes Hifinis different from the player you have now.</p>
+  <div class="excl">
+    <div class="card x"><h3><span class="mk">&#10022;</span>Switch apps without losing your DAC</h3><p>Open a video, a reel or take a call while Hifinis holds your USB DAC: their sound moves to the DAC within a second, and Hifinis takes it back when you press play. No unplugging.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Music that keeps playing through app switches</h3><p>On Exclusive USB, opening other apps, pulling down the shade, edge gestures and notification sounds don't stop the song.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Let go of the DAC, reconnect by itself</h3><p>Paused? Hifinis can let go of the DAC so other apps can use it, and reconnects on its own when you play again. Plug a DAC in while playing and the music moves to it.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>✓ HIFINIS PURE</h3><p>The badge shows only when Hifinis measures, live, that every sample reaching your DAC is exactly the file's. Measured, not guessed from settings.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Prove it: engine self-test</h3><p>Plays test signals through your own phone and DAC and checks every sample, every rate change, gapless joins, seeks and pauses.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Signal path with a one-tap fix</h3><p>Every stage from file to ears, live. If something changes the sound, it tells you what, and one tap makes it bit-perfect again.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Every DAC remembers itself</h3><p>Volume, Fixed level, the DAC's own hardware volume, a safe start level, EQ and effects are kept per DAC, IEM and headphone. A new DAC never starts loud.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Several outputs at once</h3><p>Play on your DAC, Bluetooth and the phone speaker together, in sync, or put left and right on two different speakers.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Play untouched</h3><p>Choose songs or folders that always play exactly as recorded, whatever EQ or effects are on.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>64-bit sound engine</h3><p>Every EQ stage and effect calculates in 64-bit precision, on every output.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>DSD without clicks or dips</h3><p>Seek, skip, pause and change songs in DSD with no click and no dip in the sound: Hifinis fades DSD itself, keeps the DAC in DSD from song to song and joins DSD albums gaplessly.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>My Engine</h3><p>Tune your own copy of the audio engine: rate, buffers, word length and dither, with live numbers. The standard engine stays as it is.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Hifinis Spheo</h3><p>Our own 3D headphone sound, for stereo music and for 5.1 and 7.1 films.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Sound Match</h3><p>Learn the sound of a song or album you love and play other music with that balance.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Library Lab</h3><p>Finds fake hi-res files and lossy audio hiding in lossless files, and duplicates by how they sound, not by their tags.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Tap along to sync lyrics</h3><p>Plain lyrics? Play the song and tap as each line is sung. Re-time one verse without redoing the song, then save the timing into the song file so it travels with your music.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Lyrics from the song itself</h3><p>Finds lyric lines from the vocals and times them on your phone.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>Design your own player</h3><p>Move, resize and hide every control on the player screen, nudge it one step at a time, and pick from dozens of complete Home designs.</p></div>
+    <div class="card x"><h3><span class="mk">&#10022;</span>A studio inside your player</h3><p>Remaster, multitrack editor, stem splitter, karaoke and a Composer with 95 playable instruments, all on your phone.</p></div>
+  </div>
+</section>
+<!-- HF:EXCLUSIVE:END -->
 
 <section id="features" class="reveal">
   <span class="label">And much more</span>
@@ -656,6 +705,114 @@
     <span>FLAC</span><span>ALAC</span><span>WAV</span><span>AIFF</span><span>APE</span><span>DSF / DFF (DSD)</span>
     <span>MP3</span><span>AAC / M4A</span><span>Ogg Vorbis</span><span>Opus</span><span>WMA</span><span>MKA</span>
   </div>
+<!-- HF:ALL:BEGIN -->
+<div class="fulllist" id="all-features">
+  <h3 class="fl-h">The complete list <span class="small">81 features in 11 groups, the same list as in the app (Settings &rarr; About)</span></h3>
+  <details><summary><span class="ic">🎧</span>Bit-perfect and USB DAC <span class="small">12</span></summary><ul>
+    <li>Exclusive USB: Hifinis drives your USB DAC itself, past Android's mixer and resampling, on Android 8 and newer</li>
+    <li>Every song at its own sample rate, up to 384 kHz / 32-bit; the DAC switches rate song by song</li>
+    <li>Bit-perfect without Exclusive USB on Android 14 and newer</li>
+    <li>Direct to the phone's own headphone jack at the file's rate on supported phones</li>
+    <li>Native DSD and DoP up to the DAC's limit, DSD to PCM for other outputs</li>
+    <li>DSD seek, skip and pause with no click and no dip, and gapless DSD albums</li>
+    <li>The DAC's own hardware volume, Fixed volume per DAC and a safe start level</li>
+    <li>Signal path, ✓ HIFINIS PURE badge and engine self-test</li>
+    <li>Rate matching for the speaker and Bluetooth, so they play at the song's rate when they can</li>
+    <li>Gapless on every engine, DSD included</li>
+    <li>Let go of the DAC while paused, hand-over to other apps and calls, reconnect on play</li>
+    <li>Works with a phone call: music carries on after the call on the same output</li>
+  </ul></details>
+  <details><summary><span class="ic">🎚️</span>Sound and equalizer <span class="small">11</span></summary><ul>
+    <li>Graphic equalizer with 5, 10, 15 or 31 bands and 120 presets, including the Harman target</li>
+    <li>Parametric EQ with up to 31 filters, filter types and drag-the-curve editing over a live spectrum</li>
+    <li>EQ lock, so a preset stays when you change songs</li>
+    <li>Tone card: bass, vocals, treble and volume-aware loudness</li>
+    <li>Enhance with 100 voicings, crossfeed, spatial width and reverb</li>
+    <li>Processor rack, upscaler and Sound Match</li>
+    <li>Hifinis Spheo 3D headphone sound</li>
+    <li>My Engine: your own tuned copy of the audio engine</li>
+    <li>Every song at the same loudness, even without ReplayGain tags</li>
+    <li>Channel balance, mono and polarity</li>
+    <li>Each output keeps its own EQ, effects and volume</li>
+  </ul></details>
+  <details><summary><span class="ic">📚</span>Your library <span class="small">9</span></summary><ul>
+    <li>Plays the music on your phone, SD card or USB drive, from the folders you choose</li>
+    <li>Fast folder scan that picks up only what changed</li>
+    <li>Albums in disc and track order, artists, album artists, composers, genres, years and folders</li>
+    <li>Artist and album pages with About, Albums, Songs and Credits tabs</li>
+    <li>Search and sort in every list, A–Z fast scroll and pinch to resize rows</li>
+    <li>CUE sheets play as separate tracks</li>
+    <li>Playlists with import and export (m3u, m3u8, pls, xspf, wpl)</li>
+    <li>Library Lab: fake hi-res, lossy-in-lossless and duplicates by sound</li>
+    <li>Choose which formats show in your library</li>
+  </ul></details>
+  <details><summary><span class="ic">🗂️</span>Every format <span class="small">6</span></summary><ul>
+    <li>FLAC, ALAC, WAV, AIFF, APE, WavPack and 32-bit float</li>
+    <li>DSF, DFF and DST, DSD inside WavPack</li>
+    <li>MP3, AAC/M4A, Ogg, Opus, WMA and more</li>
+    <li>AC-3 and E-AC-3, DTS in WAV and 5.1 / 7.1 files</li>
+    <li>Our own FLAC and WAV decoder, with a second decoder ready for unusual files</li>
+    <li>Large embedded covers and odd tags read correctly</li>
+  </ul></details>
+  <details><summary><span class="ic">🎤</span>Lyrics <span class="small">7</span></summary><ul>
+    <li>Synced lyrics in big, clear type: embedded, .lrc, or from a lyrics server you add</li>
+    <li>Whole lines on the player, never cut short</li>
+    <li>Find lyric lines from the vocals on your phone</li>
+    <li>Tap-along timing, saved into the file</li>
+    <li>Line editor with start and end times, and background lines</li>
+    <li>Translate lyrics on your phone</li>
+    <li>Lyrics on the lock screen and in the mini player</li>
+  </ul></details>
+  <details><summary><span class="ic">🔁</span>Play and queue <span class="small">8</span></summary><ul>
+    <li>Gapless playback, crossfade and song transitions</li>
+    <li>Loudness matching (ReplayGain) with peak protection</li>
+    <li>Several queues, drag to reorder and fast scroll</li>
+    <li>Speed control, A-B repeat and sleep timer</li>
+    <li>Scheduler: start music, stop it or back up at a set time</li>
+    <li>Audiobook mode: resume per file, chapters, skip buttons</li>
+    <li>Opens with your last song ready, picks up after calls</li>
+    <li>Play untouched for chosen songs and folders</li>
+  </ul></details>
+  <details><summary><span class="ic">📡</span>Sources and streaming <span class="small">5</span></summary><ul>
+    <li>Your own music server, NAS or home PC (UPnP/DLNA, WebDAV)</li>
+    <li>Internet radio grouped by language</li>
+    <li>Live concert recordings and public-domain audiobooks</li>
+    <li>Cast to TVs and AV receivers (DLNA) and to Google Cast speakers, with your EQ and gapless</li>
+    <li>Android Auto, with the song's quality shown in the car</li>
+  </ul></details>
+  <details><summary><span class="ic">🎛️</span>Studio and tools <span class="small">8</span></summary><ul>
+    <li>Audio Studio: remaster with loudness (LUFS), true peak, A/B compare and restore tools</li>
+    <li>Multitrack editor with mixer, recording and mastering</li>
+    <li>Stem splitter and karaoke mode</li>
+    <li>Composer: 95 playable instruments, beat grid, song board, piano roll, chord brush and score</li>
+    <li>Spectrogram of any song, to see where the highs really stop</li>
+    <li>Tag editor with artwork, batch tags and ISRC</li>
+    <li>Format converter and song cutter</li>
+    <li>Your original files are never changed: every edit is saved as a new file</li>
+  </ul></details>
+  <details><summary><span class="ic">🎨</span>Make it yours <span class="small">7</span></summary><ul>
+    <li>Dozens of complete Home designs, moving designs and colour skins</li>
+    <li>Light, dark, pure black and pure white</li>
+    <li>Player designer: move, resize and hide every control</li>
+    <li>Sound designs: EQ screens, curves and preset cards in many looks</li>
+    <li>Font choice, text size and app zoom</li>
+    <li>Widgets, lock screen and a mini player you can style</li>
+    <li>Hifinis in 13 languages</li>
+  </ul></details>
+  <details><summary><span class="ic">📊</span>Listening and sharing <span class="small">4</span></summary><ul>
+    <li>Listening stats and your year in music (Wrapped), as a 9:16 poster for stories</li>
+    <li>A dashboard for any list: what is in it, its sound quality and how you listen to it</li>
+    <li>Backup and restore of settings, playlists and play counts</li>
+    <li>Share a song card with its cover</li>
+  </ul></details>
+  <details><summary><span class="ic">🛡️</span>Care and safety <span class="small">4</span></summary><ul>
+    <li>Ear safety: a safe start level and limits for sensitive IEMs</li>
+    <li>Crash reports and a diagnostic log, shared only where you choose</li>
+    <li>No ads and no account</li>
+    <li>A real developer you can talk to in our Telegram community</li>
+  </ul></details>
+</div>
+<!-- HF:ALL:END -->
 </section>
 
 <section id="reviews" class="reveal">
