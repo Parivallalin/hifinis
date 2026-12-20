@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player with Equalizer for Android — 31-Band EQ, Bass, Presets | Hifinis</title>
+<meta name="description" content="A music player with a real equalizer for Android: 10, 15 or 31-band graphic EQ, parametric EQ, 120 presets, bass and treble, loudness, crossfeed and a processor rack, on every output.">
+<link rel="canonical" href="https://hifinis.com/equalizer-music-player-android.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#f7f7fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hifinis">
+<meta property="og:title" content="Music Player with Equalizer for Android — 31-Band EQ, Bass, Presets | Hifinis">
+<meta property="og:description" content="A music player with a real equalizer for Android: 10, 15 or 31-band graphic EQ, parametric EQ, 120 presets, bass and treble, loudness, crossfeed and a processor rack, on every output.">
+<meta property="og:url" content="https://hifinis.com/equalizer-music-player-android.html">
+<meta property="og:image" content="https://hifinis.com/og-hifinis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Hifinis", "operatingSystem": "Android 8.0 or newer", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Music player", "description": "A music player with a real equalizer for Android: 10, 15 or 31-band graphic EQ, parametric EQ, 120 presets, bass and treble, loudness, crossfeed and a processor rack, on every output.", "url": "https://hifinis.com/", "downloadUrl": "https://play.google.com/store/apps/details?id=com.curvio.hifinis", "installUrl": "https://play.google.com/store/apps/details?id=com.curvio.hifinis", "author": {"@type": "Organization", "name": "Curvio Studio", "url": "https://hifinis.com/"}, "featureList": ["31-band graphic EQ", "Parametric EQ", "120 presets", "Bass and treble", "Loudness", "Processor rack"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the equalizer work over Bluetooth?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The equalizer is inside Hifinis, so it works on Bluetooth, the speaker, wired headphones and USB DACs."}}, {"@type": "Question", "name": "Can I boost bass?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the bass control on the tone card, the graphic EQ or a low shelf in the parametric EQ. A pre-amp prevents clipping."}}, {"@type": "Question", "name": "How many presets are there?", "acceptedAnswer": {"@type": "Answer", "text": "120 built-in presets, and you can save your own."}}, {"@type": "Question", "name": "Does the EQ lower sound quality?", "acceptedAnswer": {"@type": "Answer", "text": "It processes in 64-bit, so it adds no audible noise. When it's off, playback can be bit-perfect."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hifinis", "item": "https://hifinis.com/"}, {"@type": "ListItem", "position": 2, "name": "Music player with EQ", "item": "https://hifinis.com/equalizer-music-player-android.html"}]}</script>
+<style>
+  :root { --bg:#f7f7fb; --bg2:#fff; --card:#fff; --line:#e6e7f0; --fg:#141625; --muted:#5b6079; --accent:#4258e6; --accent2:#8b3dff; --cyan:#0aa5c9;
+          --glow:rgba(66,88,230,.18); --shadow:0 10px 30px rgba(20,22,60,.08); }
+  :root[data-theme="dark"] { --bg:#0b0d14; --bg2:#121624; --card:#161b2b; --line:#262c40; --fg:#eef0f8; --muted:#a3a9c2; --accent:#6f8bff; --accent2:#b36bff; --cyan:#3fd2f5;
+          --glow:rgba(111,139,255,.22); --shadow:0 10px 30px rgba(0,0,0,.35); }
+  * { box-sizing:border-box; } html { scroll-behavior:smooth; overflow-x:clip; }
+  body { margin:0; background:var(--bg); color:var(--fg); line-height:1.65; font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 clamp(16px,3vw,40px); }
+  .grad { background:linear-gradient(90deg,var(--cyan),var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header.top { position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; align-items:center; gap:10px; height:62px; max-width:1400px; }
+  header.top .home { display:flex; align-items:center; gap:10px; color:var(--fg); text-decoration:none; }
+  header.top img { width:32px; height:32px; border-radius:9px; }
+  header.top nav { margin-left:auto; display:flex; gap:18px; align-items:center; font-size:.95em; }
+  header.top nav a { color:var(--muted); text-decoration:none; font-weight:500; }
+  header.top nav a.cta { color:#fff; background:linear-gradient(90deg,var(--accent),var(--accent2)); padding:7px 14px; border-radius:999px; font-weight:650; }
+  @media (max-width:680px) { header.top nav a.opt { display:none; } }
+  .crumbs { font-size:.85em; color:var(--muted); margin:22px 0 0; } .crumbs a { color:var(--muted); }
+  .hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(200px,260px); gap:clamp(24px,4vw,56px); align-items:center; padding:24px 0 10px; }
+  .hero h1 { font-size:clamp(2em,5vw,3.1em); line-height:1.08; letter-spacing:-.03em; margin:8px 0 14px; font-weight:800; }
+  .hero p { color:var(--muted); font-size:1.15em; margin:0 0 22px; }
+  .hero img { width:100%; height:auto; border-radius:32px; border:7px solid #141729; box-shadow:0 30px 70px var(--glow); }
+  @media (max-width:820px) { .hero { grid-template-columns:1fr; } .hero img { max-width:240px; justify-self:center; } }
+  .btn { display:inline-flex; gap:9px; font-weight:750; text-decoration:none; padding:13px 24px; border-radius:999px; color:#fff;
+         background:linear-gradient(90deg,var(--accent),var(--accent2)); box-shadow:0 10px 28px var(--glow); }
+  .small { color:var(--muted); font-size:.9em; margin-top:10px; }
+  section { padding:34px 0 6px; }
+  section h2 { font-size:clamp(1.4em,3vw,1.9em); letter-spacing:-.02em; margin:0 0 10px; font-weight:800; }
+  section p { color:var(--muted); font-size:1.05em; margin:0 0 16px; }
+  ul.points { list-style:none; padding:0; margin:0; display:grid; gap:9px; }
+  ul.points li { position:relative; padding:11px 16px 11px 46px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); font-weight:550; }
+  ul.points li::before { content:"\2713"; position:absolute; left:14px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%;
+                         display:grid; place-items:center; font-size:.78em; color:#fff; background:linear-gradient(135deg,var(--cyan),var(--accent2)); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 19px; margin:10px 0; }
+  details summary { cursor:pointer; font-weight:650; } details p { margin:10px 0 0; }
+  .related { display:flex; flex-wrap:wrap; gap:10px; } .related a { padding:9px 15px; border-radius:999px; border:1px solid var(--line); background:var(--card); text-decoration:none; color:var(--fg); font-weight:600; }
+  .final { margin:50px 0 0; border-radius:26px; padding:36px 24px; text-align:center; color:#fff; background:linear-gradient(120deg,#0aa5c9,#4258e6 45%,#8b3dff); }
+  .final h2 { margin:0 0 8px; } .final p { color:#fff; opacity:.92; } .final .btn { background:#fff; color:#2b2f8f; box-shadow:none; }
+  footer { border-top:1px solid var(--line); margin-top:50px; padding:26px 0 40px; color:var(--muted); font-size:.92em; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 26px; } footer a { color:var(--muted); }
+
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; } .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="home" href="./"><img src="icon-192.png" alt="Hifinis logo"><b>Hifinis</b></a>
+  <nav><a class="opt" href="./#features">Features</a><a class="opt" href="guide.html">Guide</a><a href="windows.html" class="opt">Windows</a>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">Get it</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumbs"><a href="./">Hifinis</a> › Music player with EQ</p>
+  <div class="hero">
+    <div>
+      <h1>The music player with an equalizer that <span class="grad">sounds right</span></h1>
+      <p>Hifinis has its own equalizer inside the player, so it works the same on the speaker, wired headphones, Bluetooth and USB DACs, and switches off completely when you want the original sound.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">&#9654;&nbsp; Get Hifinis on Google Play</a>
+      <p class="small">Android 8+ · 14-day trial, then one purchase unlocks it forever · No ads, no account</p>
+    </div>
+    <img src="screenshots/03-eq.webp" data-dark="screenshots/03-eq-dark.webp" alt="Hifinis equalizer with graphic bands and presets" width="540" height="1127">
+  </div>
+<section class="reveal"><h2>An equalizer for everyone</h2><p>Pick a preset, drag the bands, or use the tone card: bass, vocals, treble and loudness in four simple controls. Sound shapes set a V, U, W or L curve in one tap.</p><ul class="points"><li>120 presets plus your own</li><li>Tone card: bass, vocals, treble, loudness</li><li>Sound shapes: Flat, V, U, W, L</li></ul></section>
+<section class="reveal"><h2>Precise when you want it</h2><p>The graphic EQ has 10, 15 or 31 bands with a pre-amp. The parametric EQ gives exact peak, shelf and pass filters, and can import headphone EQ settings.</p><ul class="points"><li>10, 15 or 31-band graphic EQ</li><li>Parametric EQ with peak, shelf and pass filters</li><li>Lock the EQ so a stray touch never changes it</li></ul></section>
+<section class="reveal"><h2>More than an EQ</h2><p>Chain studio modules in the processor rack, add crossfeed or 3D, and save it all per device. Volume-aware loudness keeps bass and treble full at low volume.</p><ul class="points"><li>Processor rack: compressor, limiter, filters and more</li><li>Volume-aware loudness</li><li>Saved per headphones, Bluetooth device and DAC</li></ul></section>
+<section class="reveal"><h2>Clean when it&#x27;s on, untouched when it&#x27;s off</h2><p>The EQ runs in 64-bit and adds no audible noise. Switch it off and nothing touches the samples, so USB DAC playback stays bit-perfect.</p><ul class="points"><li>64-bit processing</li><li>Off is truly off</li><li>Works on every engine, including Exclusive USB</li></ul></section>
+  <section class="reveal" id="faq"><h2>Questions</h2>
+<details><summary>Does the equalizer work over Bluetooth?</summary><p>Yes. The equalizer is inside Hifinis, so it works on Bluetooth, the speaker, wired headphones and USB DACs.</p></details>
+<details><summary>Can I boost bass?</summary><p>Yes, with the bass control on the tone card, the graphic EQ or a low shelf in the parametric EQ. A pre-amp prevents clipping.</p></details>
+<details><summary>How many presets are there?</summary><p>120 built-in presets, and you can save your own.</p></details>
+<details><summary>Does the EQ lower sound quality?</summary><p>It processes in 64-bit, so it adds no audible noise. When it&#x27;s off, playback can be bit-perfect.</p></details>
+  </section>
+  <section class="reveal"><h2>More about Hifinis</h2><div class="related"><a href="music-player-android.html">Music player for Android</a><a href="best-music-player-android.html">Choosing a music player</a><a href="usb-dac-music-player-android.html">USB DAC player</a><a href="bit-perfect-music-player-android.html">Bit-perfect playback</a><a href="hi-res-music-player-android.html">Hi-res music player</a><a href="flac-hi-res-music-player-android.html">FLAC player</a><a href="dsd-player-android.html">DSD player</a><a href="audiophile-music-player-android.html">Audiophile player</a><a href="headphone-iem-music-player-android.html">For IEMs &amp; headphones</a><a href="parametric-eq-android.html">Parametric EQ</a><a href="lyrics-music-player-android.html">Synced lyrics</a><a href="offline-music-player-android.html">Offline music player</a><a href="car-music-player-android.html">Driving &amp; Android Auto</a><a href="audio-player-android.html">Audio player</a><a href="mp3-player-android.html">MP3 player</a><a href="audiobook-player-android.html">Audiobook player</a><a href="./">Everything Hifinis does</a></div></section>
+  <div class="final reveal"><h2>Hear your music the way it was recorded.</h2><p>Hifinis for Android, on Google Play.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.curvio.hifinis">&#9654;&nbsp; Get Hifinis</a></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Curvio Studio</span><a href="./">Hifinis</a><a href="guide.html">User guide</a><a href="windows.html">Hifinis for Windows</a>
+  <a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a>
+</div></footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
