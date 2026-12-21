@@ -5,7 +5,7 @@ It plays your files the way they were recorded — bit-perfect to your USB DAC, 
 31-band EQ, 120 presets, FLAC / ALAC / DSD, gapless, synced lyrics and a built-in Audio Studio.
 No account, no ads.
 
-**[▶ Hifinis on Google Play](https://play.google.com/store/apps/details?id=com.curvio.hifinis)** · Android 8+
+**[▶ Hifinis on Google Play](https://play.google.com/store/apps/details?id=com.curvio.hifinis)** · Android 8+ (64-bit)
 
 <p>
 <img src="screenshots/01-nowplaying.webp" width="180" alt="Bit-perfect to your DAC">
