@@ -8,15 +8,19 @@ const cases = base.sales !== "soon" ? [] : [["IN","open"],["DE","open"],["CZ","o
 let fail = 0;
 for (const [c, want] of cases) {
   const out = JSON.parse(appJsonFor(text, c));
-  const ok = out.sales === want && out.launch === base.launch && !("salesOpenIn" in out);
+  // Trial end by country (owner 2026-12-21): a country that can pay gets launchWhereOpen, the rest keep launch.
+  const wantLaunch = want === "open" && base.launchWhereOpen ? base.launchWhereOpen : base.launch;
+  const ok = out.sales === want && out.launch === wantLaunch && !("salesOpenIn" in out) && !("launchWhereOpen" in out);
   if (!ok) fail++;
   console.log(ok ? "ok  " : "FAIL", c, JSON.stringify(out));
 }
 // "open" for everyone stays open; broken JSON falls back
 console.log(JSON.parse(appJsonFor('{"launch":"2026-12-02","sales":"open"}', "MY")).sales === "open" ? "ok   open stays open" : (fail++, "FAIL open"));
+const t2 = '{"launch":"2026-12-12","launchWhereOpen":"2026-12-08","sales":"soon","salesOpenIn":["IN"]}';
+console.log(JSON.parse(appJsonFor(t2, "IN")).launch === "2026-12-08" && JSON.parse(appJsonFor(t2, "US")).launch === "2026-12-12" && !("launchWhereOpen" in JSON.parse(appJsonFor(t2, "US"))) ? "ok   trial date by country" : (fail++, "FAIL trial date by country"));
 console.log(appJsonFor("not json", "IN") === null ? "ok   bad json -> null" : (fail++, "FAIL bad json"));
 // the app's own regexes (Licence.kt) must still read the output
 const out = appJsonFor(text, "IN");
 const sales = /"sales"\s*:\s*"(open|soon)"/.exec(out)?.[1], launch = /"launch"\s*:\s*(null|"([^"]*)")/.exec(out)?.[2];
-console.log(launch === base.launch && sales === JSON.parse(out).sales ? "ok   app regex reads it" : (fail++, "FAIL regex"));
+console.log(launch === (base.launchWhereOpen || base.launch) && sales === JSON.parse(out).sales ? "ok   app regex reads it" : (fail++, "FAIL regex"));
 process.exit(fail ? 1 : 0);

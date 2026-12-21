@@ -62,7 +62,13 @@ export function appJsonFor(text, country) {
   if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) return null;
   const open = Array.isArray(cfg.salesOpenIn) ? cfg.salesOpenIn.map(c => String(c).toUpperCase()) : [];
   delete cfg.salesOpenIn;
-  if (cfg.sales === "soon" && country && open.includes(String(country).toUpperCase())) cfg.sales = "open";
+  const here = !!country && open.includes(String(country).toUpperCase());
+  if (cfg.sales === "soon" && here) cfg.sales = "open";
+  // Trial end by country (owner 2026-12-21: "the trial end should be based on country, which country
+  // payment unavailable"): "launch" is the later date for countries that can't pay yet (waiting for
+  // the merchant verification); a country that can pay gets "launchWhereOpen" instead.
+  if (typeof cfg.launchWhereOpen === "string" && here) cfg.launch = cfg.launchWhereOpen;
+  delete cfg.launchWhereOpen;
   return JSON.stringify(cfg);
 }
 
