@@ -69,6 +69,9 @@ export function appJsonFor(text, country) {
   // the merchant verification); a country that can pay gets "launchWhereOpen" instead.
   if (typeof cfg.launchWhereOpen === "string" && here) cfg.launch = cfg.launchWhereOpen;
   delete cfg.launchWhereOpen;
+  // The country itself (owner 2026-12-21): a phone without Google Play shows ONE pay button,
+  // rupees (Razorpay) in India and PayPal anywhere else.
+  if (country && /^[A-Za-z]{2}$/.test(String(country))) cfg.country = String(country).toUpperCase();
   return JSON.stringify(cfg);
 }
 
