@@ -19,6 +19,9 @@ console.log(JSON.parse(appJsonFor('{"launch":"2026-12-02","sales":"open"}', "MY"
 const t2 = '{"launch":"2026-12-12","launchWhereOpen":"2026-12-08","sales":"soon","salesOpenIn":["IN"]}';
 console.log(JSON.parse(appJsonFor(t2, "IN")).launch === "2026-12-08" && JSON.parse(appJsonFor(t2, "US")).launch === "2026-12-12" && !("launchWhereOpen" in JSON.parse(appJsonFor(t2, "US"))) ? "ok   trial date by country" : (fail++, "FAIL trial date by country"));
 console.log(JSON.parse(appJsonFor(t2, "in")).country === "IN" && JSON.parse(appJsonFor(t2, "US")).country === "US" && !("country" in JSON.parse(appJsonFor(t2, undefined))) && !("country" in JSON.parse(appJsonFor(t2, "T1"))) ? "ok   country for the pay button" : (fail++, "FAIL country"));
+const np = (v, c) => JSON.parse(appJsonFor(JSON.stringify({ launch: "2026-12-12", sales: "open", noPlayTrial: v }), c)).noPlayTrial;
+console.log(np("on", "IN") === "on" && np("2027-01-15", "US") === "2027-01-15" && np({ IN: "normal", "*": "on" }, "IN") === "normal" && np({ IN: "normal", "*": "on" }, "US") === "on" &&
+  np({ IN: "normal" }, "US") === undefined && np("forever", "US") === undefined && np(undefined, "US") === undefined ? "ok   no-Play trial, also by country" : (fail++, "FAIL no-Play trial"));
 console.log(appJsonFor("not json", "IN") === null ? "ok   bad json -> null" : (fail++, "FAIL bad json"));
 // the app's own regexes (Licence.kt) must still read the output
 const out = appJsonFor(text, "IN");

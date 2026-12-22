@@ -69,6 +69,11 @@ export function appJsonFor(text, country) {
   // the merchant verification); a country that can pay gets "launchWhereOpen" instead.
   if (typeof cfg.launchWhereOpen === "string" && here) cfg.launch = cfg.launchWhereOpen;
   delete cfg.launchWhereOpen;
+  // Trial of phones WITHOUT Google Play (owner 2026-12-22: "don't end the trial, use app.json, because if PayPal
+  // doesn't work we need to extend"): "noPlayTrial" is "on" (goes on), "yyyy-MM-dd" (at least to the end of
+  // that day) or "normal" (14 days); or one per country, {"IN": "normal", "*": "on"}. Anything else: left out = 14 days.
+  if (cfg.noPlayTrial && typeof cfg.noPlayTrial === "object") cfg.noPlayTrial = cfg.noPlayTrial[String(country || "").toUpperCase()] ?? cfg.noPlayTrial["*"];
+  if (!/^(on|normal|\d{4}-\d{2}-\d{2})$/.test(String(cfg.noPlayTrial ?? ""))) delete cfg.noPlayTrial;
   // The country itself (owner 2026-12-21): a phone without Google Play shows ONE pay button,
   // rupees (Razorpay) in India and PayPal anywhere else.
   if (country && /^[A-Za-z]{2}$/.test(String(country))) cfg.country = String(country).toUpperCase();
