@@ -48,11 +48,9 @@
   h3 { margin-top: 2em; font-size: 1.05em; }
   footer { margin-top: 3em; padding: 1.2em 0 3em; border-top: 1px solid var(--line); font-size: .92em; color: var(--muted); }
   footer a { margin-right: 14px; }
-  /* One way to pay, by country (deploy/site.js puts data-pay on <html>); without it both cards show. */
+  /* One way to pay, by country: deploy/site.js puts data-pay on <html>. */
   .card + .card { margin-top:18px }
-  .other-in, .other-world { display:none; margin-top:14px }
   [data-pay=in] .pay-world, [data-pay=world] .pay-in { display:none }
-  [data-pay=in] .other-in, [data-pay=world] .other-world { display:block }
 </style>
 </head>
 <body>
@@ -68,7 +66,7 @@
   <div class="card pay-in">
     <div class="qr"><img src="support-qr.png" alt="QR code that opens the Hifinis support payment page" width="440" height="440"></div>
     <div>
-      <h2>In India: UPI, card or netbanking</h2>
+      <h2>UPI, card or netbanking</h2>
       <p>Scan with your phone camera. The code opens our secure payment page. Type any amount you like, then pay with Google Pay, PhonePe,
         Paytm or any UPI app, a card or netbanking. On a phone already? Just tap the button.</p>
       <a class="pay" href="https://razorpay.me/@parivallal2052" rel="noopener">Pay with card, UPI or netbanking</a>
@@ -79,16 +77,13 @@
   <div class="card pay-world">
     <div class="qr"><img src="support-qr-paypal.png" alt="QR code that opens the Hifinis PayPal tip page" width="440" height="440"></div>
     <div>
-      <h2>Outside India: PayPal or card</h2>
+      <h2>PayPal or card</h2>
       <p>Scan with your phone camera, or tap the button. Type any amount in US dollars, then pay with PayPal,
         a debit or credit card, or Apple Pay. You don't need a PayPal account to pay by card.</p>
       <a class="pay" href="https://www.paypal.com/ncp/payment/3KHEMC3FTZP3Q" rel="noopener">Tip with PayPal or card</a>
       <p class="small" style="margin-top:.8em">Payments are handled securely by PayPal.</p>
     </div>
   </div>
-
-  <p class="small other-in">Paying from outside India? <a href="support.html?pay=world">Use PayPal or card</a></p>
-  <p class="small other-world">Paying from India? <a href="support.html?pay=in">Use UPI, card or netbanking</a></p>
 
   <h3>Good to know</h3>
   <ul class="points">

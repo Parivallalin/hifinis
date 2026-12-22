@@ -81,11 +81,12 @@ export function appJsonFor(text, country) {
 }
 
 // support.html (owner 2026-12-22): one QR code, Razorpay for a visitor in India, PayPal anywhere else.
-// ?pay=in / ?pay=world (the small link under the card) picks the other one. Country unknown = both cards.
+// Only that one shows, with no word about countries. ?pay=in / ?pay=world picks one, for checking or to send
+// to someone. Country unknown = PayPal.
 export function supportHtmlFor(html, country, pick) {
   const c = String(country || "").toUpperCase();
-  const pay = pick === "in" || pick === "world" ? pick : /^[A-Z]{2}$/.test(c) && c !== "XX" ? (c === "IN" ? "in" : "world") : "";
-  return pay ? html.replace("<html", `<html data-pay="${pay}"`) : html;
+  const pay = pick === "in" || pick === "world" ? pick : c === "IN" ? "in" : "world";
+  return html.replace("<html", `<html data-pay="${pay}"`);
 }
 
 async function supportPage(request, env, url) {

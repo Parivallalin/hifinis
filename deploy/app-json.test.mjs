@@ -29,7 +29,8 @@ const sales = /"sales"\s*:\s*"(open|soon)"/.exec(out)?.[1], launch = /"launch"\s
 console.log(launch === (base.launchWhereOpen || base.launch) && sales === JSON.parse(out).sales ? "ok   app regex reads it" : (fail++, "FAIL regex"));
 const page = readFileSync(new URL("../support.html", import.meta.url), "utf8");
 const pay = (c, p) => (/<html data-pay="(\w+)"/.exec(supportHtmlFor(page, c, p)) || [])[1];
-console.log(pay("IN") === "in" && pay("in") === "in" && pay("US") === "world" && pay("RU") === "world" && pay(undefined) === undefined && pay("T1") === undefined && pay("XX") === undefined &&
+console.log(pay("IN") === "in" && pay("in") === "in" && pay("US") === "world" && pay("RU") === "world" && pay(undefined) === "world" && pay("T1") === "world" && pay("XX") === "world" &&
   pay("IN", "world") === "world" && pay("US", "in") === "in" && pay("IN", "junk") === "in" ? "ok   support page: Razorpay in India, PayPal elsewhere" : (fail++, "FAIL support page"));
+console.log(!/india/i.test(page) ? "ok   the page names no country" : (fail++, "FAIL the page names a country"));
 console.log(/pay-in">\s*<div class="qr"><img src="support-qr\.png"[\s\S]*razorpay\.me/.test(page) && /pay-world">\s*<div class="qr"><img src="support-qr-paypal\.png"[\s\S]*paypal\.com\/ncp/.test(page) ? "ok   each card has its own QR code" : (fail++, "FAIL QR cards"));
 process.exit(fail ? 1 : 0);
