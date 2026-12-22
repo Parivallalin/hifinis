@@ -80,6 +80,23 @@ export function appJsonFor(text, country) {
   return JSON.stringify(cfg);
 }
 
+// support.html (owner 2026-12-22): one QR code, Razorpay for a visitor in India, PayPal anywhere else.
+// ?pay=in / ?pay=world (the small link under the card) picks the other one. Country unknown = both cards.
+export function supportHtmlFor(html, country, pick) {
+  const c = String(country || "").toUpperCase();
+  const pay = pick === "in" || pick === "world" ? pick : /^[A-Z]{2}$/.test(c) && c !== "XX" ? (c === "IN" ? "in" : "world") : "";
+  return pay ? html.replace("<html", `<html data-pay="${pay}"`) : html;
+}
+
+async function supportPage(request, env, url) {
+  const clean = new URL(url); clean.search = "";
+  // Always the whole page: a "not modified" answer has no text to change.
+  const asset = await env.ASSETS.fetch(new Request(clean.toString()));
+  if (!asset.ok) return asset;
+  const html = supportHtmlFor(await asset.text(), request.cf && request.cf.country, url.searchParams.get("pay"));
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
 async function appJson(request, env, url) {
   const asset = await env.ASSETS.fetch(new Request(url.toString(), request));
   if (!asset.ok) return asset;
@@ -113,6 +130,10 @@ export default {
     }
     if (url.pathname === "/app.json") {
       try { return await appJson(request, env, url); }
+      catch (e) { return env.ASSETS.fetch(new Request(url.toString(), request)); }
+    }
+    if (url.pathname === "/support.html" && request.method === "GET") {
+      try { return await supportPage(request, env, url); }
       catch (e) { return env.ASSETS.fetch(new Request(url.toString(), request)); }
     }
     if (url.pathname === "/" || url.pathname === "") url.pathname = "/index.html";

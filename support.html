@@ -48,6 +48,11 @@
   h3 { margin-top: 2em; font-size: 1.05em; }
   footer { margin-top: 3em; padding: 1.2em 0 3em; border-top: 1px solid var(--line); font-size: .92em; color: var(--muted); }
   footer a { margin-right: 14px; }
+  /* One way to pay, by country (deploy/site.js puts data-pay on <html>); without it both cards show. */
+  .card + .card { margin-top:18px }
+  .other-in, .other-world { display:none; margin-top:14px }
+  [data-pay=in] .pay-world, [data-pay=world] .pay-in { display:none }
+  [data-pay=in] .other-in, [data-pay=world] .other-world { display:block }
 </style>
 </head>
 <body>
@@ -60,7 +65,7 @@
   <p class="lead">Hifinis is built by one developer, with its own audio engine, made from scratch.
     If it makes your music sound better and you'd like to say thanks, any amount helps keep it growing.</p>
 
-  <div class="card">
+  <div class="card pay-in">
     <div class="qr"><img src="support-qr.png" alt="QR code that opens the Hifinis support payment page" width="440" height="440"></div>
     <div>
       <h2>In India: UPI, card or netbanking</h2>
@@ -71,7 +76,7 @@
     </div>
   </div>
 
-  <div class="card" style="margin-top:18px">
+  <div class="card pay-world">
     <div class="qr"><img src="support-qr-paypal.png" alt="QR code that opens the Hifinis PayPal tip page" width="440" height="440"></div>
     <div>
       <h2>Outside India: PayPal or card</h2>
@@ -82,10 +87,13 @@
     </div>
   </div>
 
+  <p class="small other-in">Paying from outside India? <a href="support.html?pay=world">Use PayPal or card</a></p>
+  <p class="small other-world">Paying from India? <a href="support.html?pay=in">Use UPI, card or netbanking</a></p>
+
   <h3>Good to know</h3>
   <ul class="points">
     <li>Completely optional. Support doesn't unlock anything in the app; it is a thank-you from you to us.</li>
-    <li>The Hifinis unlock is bought only inside the app, through Google Play.</li>
+    <li>The Hifinis unlock is bought only inside the app.</li>
     <li>Razorpay or PayPal sends your receipt by email. Questions about a payment:
       <a href="contact.html">contact us</a> with the payment ID.</li>
   </ul>
